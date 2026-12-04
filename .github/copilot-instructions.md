@@ -6,13 +6,13 @@ Purpose: Provide repository-specific guidance for GitHub Copilot / Copilot CLI s
 
 ## Build, test, and lint commands
 - Development: `npm run dev` (starts Astro dev server on port 1977)
-- Build: `npm run build` (runs `node scripts/gen-woff2.js && astro build && node scripts/postbuild.js`)
+- Build: `npm run build` (runs `astro build && node scripts/postbuild.js`)
 - Preview production build: `npm run preview` (runs `astro preview`)
 - Lint: `npm run lint` (runs `eslint .`)
 - Lint fix: `npm run lint:fix` (runs `eslint . --fix`)
 
 Notes:
-- To run a single test or script: this project doesn't include a test framework by default. For ad-hoc scripts, run `node scripts/<name>.js` (e.g., `node scripts/gen-woff2.js`).
+- To run a single test or script: this project doesn't include a test framework by default. For ad-hoc scripts, run `node scripts/<name>.js` (e.g., `node scripts/gen-photo-manifest.js`).
 
 ---
 
@@ -24,8 +24,7 @@ Notes:
 - Styling: UnoCSS (configured in `uno.config.ts`) used for utility classes and shortcuts. Iconify collections are bundled for predictable icon availability.
 - Content: Markdown/MDX support via `@astrojs/mdx` with Shiki themes configured in `astro.config.ts`.
 - Integrations & Build hooks:
-  - `scripts/gen-woff2.js` converts fonts to woff2 before build.
-  - `scripts/postbuild.js` runs after build for any post-processing.
+    - `scripts/postbuild.js` runs after build for any post-processing.
 - External data: Photography feature fetches images from Google Drive using environment variables typed in `src/env.d.ts` and referenced in `src/utils` and `src/pages/photography` (see `FEATURES.md` for details).
 
 ---
@@ -37,7 +36,7 @@ Notes:
 - UnoCSS shortcuts: Custom shortcuts in `uno.config.ts` (e.g., `nav-link`, `text-main`) are used widely—prefer them over ad-hoc utility classes.
 - Icons: Use `i-` prefixed icon classes (Iconify) and prefer bundled collections (`simple-icons`, `logos`) to avoid runtime surprises.
 - Linting hooks: `simple-git-hooks` + `lint-staged` auto-run `npm run lint:fix` on staged files. Keep lint rules intact to avoid failing pre-commit hooks.
-- Fonts: The build process generates woff2 with `scripts/gen-woff2.js`; don't remove or bypass this step.
+- Fonts: `public/fonts/0xProtoNerdFontMono.woff2` is committed; no generation step. Don't delete it.
 - Photography / Drive integration:
   - Public client-safe env vars: `PUBLIC_GOOGLE_API_KEY`, `PUBLIC_GOOGLE_DRIVE_FOLDER_ID` (documented in FEATURES.md).
   - Code expects Drive `thumbnailLink` and uses `=s600`/`=s1600` sizing; preserve URL parameter handling.
@@ -54,7 +53,7 @@ If other AI assistant configs are present, include their instructions (none of t
 ---
 
 ## Recommendations for Copilot sessions
-- Respect existing npm scripts and build steps; do not remove `gen-woff2.js` or `postbuild.js` without matching behavior.
+- Respect existing npm scripts and build steps; do not remove `postbuild.js` or `gen-photo-manifest.js` without matching behavior.
 - When adding new scripts or CI, update `simple-git-hooks` and `lint-staged` accordingly.
 - For changes affecting public client env vars, update `src/env.d.ts` and FEATURES.md.
 - Use `@/*` imports to keep paths consistent.

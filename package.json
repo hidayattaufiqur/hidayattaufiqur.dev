@@ -5,7 +5,7 @@
   "scripts": {
     "prepare": "simple-git-hooks",
     "dev": "astro dev --host",
-    "build": "node scripts/gen-photo-manifest.js && node scripts/gen-woff2.js && astro build && node scripts/postbuild.js",
+    "build": "node scripts/gen-photo-manifest.js && astro build && node scripts/postbuild.js",
     "preview": "astro preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -38,8 +38,7 @@
     "lint-staged": "^15.2.2",
     "lodash-es": "^4.18.1",
     "prettier-plugin-astro": "^0.13.0",
-    "simple-git-hooks": "^2.11.1",
-    "ttf2woff2": "^8.0.0"
+    "simple-git-hooks": "^2.11.1"
   },
   "overrides": {
     "nanoid": "^3.3.18"
