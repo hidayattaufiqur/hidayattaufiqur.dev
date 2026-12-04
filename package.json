@@ -41,6 +41,9 @@
     "simple-git-hooks": "^2.11.1"
   },
   "overrides": {
+    "eslint-plugin-perfectionist": {
+      "minimatch": "^11.0.10"
+    },
     "nanoid": "^3.3.18"
   },
   "simple-git-hooks": {
