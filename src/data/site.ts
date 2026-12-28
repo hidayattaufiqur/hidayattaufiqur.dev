@@ -1,0 +1,25 @@
+export const site = {
+  name: 'Hidayat Taufiqur Rahmah Achmad',
+  shortName: 'Hidayat Taufiqur',
+  nick: 'd9s',
+  handle: '@hidayattaufiqur',
+  title: 'Hidayat Taufiqur | Software Engineer',
+  description: 'Backend engineer focusing on distributed systems, cloud infrastructure, Dynamics 365 Finance & Operations (D365FO), and LLM integrations. 3+ years writing software, the last 1.5+ shipping D365FO in production.',
+  email: 'hidayattaufiqur@gmail.com',
+  license: { text: 'CC BY-NC-SA 4.0', href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+  social: [
+    { text: 'GitHub', href: 'https://github.com/hidayattaufiqur' },
+    { text: 'Twitter', href: 'https://twitter.com/hidayattaufiqur' },
+    { text: 'Linkedin', href: 'https://linkedin.com/in/hidayattaufiqur' },
+    { text: 'Instagram', href: 'https://instagram.com/drunkwhales' },
+    { text: 'Spotify', href: 'https://open.spotify.com/user/hidayattaufiqur?si=b6b58644e2754dac' },
+    { text: 'TikTok', href: 'https://www.tiktok.com/@d9s.jpg' },
+  ],
+  nav: [
+    { text: 'About', href: '/about' },
+    { text: 'Blog', href: '/blog' },
+    { text: 'Projects', href: '/projects' },
+    { text: 'Photography', href: '/photography' },
+    { text: 'Resume', href: '/resume.pdf' },
+  ],
+}

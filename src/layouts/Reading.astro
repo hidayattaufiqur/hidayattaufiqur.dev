@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/literata/wght-italic.css'
+import '@/styles/prose.css'
+import type { MarkdownHeading } from 'astro'
+import type { TextEntry } from '@/lib/entries'
+import Base from '@/layouts/Base.astro'
+
+interface Props { entry: TextEntry, headings: MarkdownHeading[], newer?: TextEntry, older?: TextEntry }
+const { entry, headings, newer, older } = Astro.props
+const sections = headings.filter(({ depth }) => depth === 3)
+const facts = [...entry.facts, entry.tags.join(', ')].filter(Boolean)
+---
+<Base title={entry.title} description={entry.description} type="article" published={entry.date.replaceAll('.', '-')}>
+  <article class="page reading">
+    <header>
+      <h1>{entry.title}</h1>
+      <p class="description">{entry.description}</p>
+    </header>
+    <div class="rail data">
+      <div class="facts dim">
+        <time datetime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
+        {facts.map(fact => <p>{fact}</p>)}
+      </div>
+      {entry.links.length > 0 && <p class="links">{entry.links.map(({ text, href }) => <a class="link" href={href}>{text}</a>)}</p>}
+      {sections.length > 1 && (
+        <nav class="contents" aria-label="Contents">
+          {sections.map(({ slug, text }) => <a href={`#${slug}`} data-section={slug}>{text}</a>)}
+        </nav>
+      )}
+      {sections.length > 1 && (
+        <details class="contents-small">
+          <summary>contents</summary>
+          {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+        </details>
+      )}
+    </div>
+    <div class="prose"><slot /></div>
+    <nav class="around" aria-label="More">
+      {[newer, older].map((near, index) => near && (
+        <a href={near.href} rel={index ? 'prev' : 'next'} data-previous={!index || undefined} data-next={index === 1 || undefined}>
+          <span class="data dim">{near.date}</span>
+          <span class="near-title">{near.title}</span>
+        </a>
+      ))}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import '@/scripts/contents'
+  import '@/scripts/stillness'
+  import '@/scripts/neighbours'
+</script>
+
+<style>
+  .reading { display: grid; grid-template-columns: 13rem minmax(0, 56rem); column-gap: clamp(1.5rem, 4vw, 4rem); }
+  header { grid-column: 2; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  h1 { max-width: 48rem; font-size: var(--size-title); line-height: 1.1; letter-spacing: -0.015em; }
+  .description { max-width: 41rem; margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.5; }
+  .rail { position: sticky; top: 2rem; align-self: start; max-height: calc(100svh - 4rem); overflow-y: auto; }
+  .facts p { max-width: 24ch; }
+  .links { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1rem; }
+  .contents { margin-top: 1.75rem; }
+  .contents a { position: relative; display: block; padding: 0.3rem 0 0.3rem 1rem; line-height: 1.45; color: var(--dim); }
+  .contents a:hover { color: var(--text); }
+  .contents a[aria-current] { color: var(--active); }
+  .contents a[aria-current]::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+  .contents-small { display: none; }
+  .around { grid-column: 2; max-width: 41rem; margin-top: 5rem; }
+  .around a { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; padding: 0.9rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+  .around a:hover .near-title { color: var(--active); }
+
+  @media (min-width: 80rem) {
+    .reading { grid-template-columns: minmax(13rem, 1fr) 41rem minmax(0, 1fr); }
+    header, .prose { grid-column: 2 / 4; }
+    .rail { grid-column: 1; }
+  }
+  @media (max-width: 68.75rem) {
+    .reading { display: block; }
+    header { padding-bottom: 1.5rem; }
+    .rail { position: static; max-height: none; padding-bottom: 2rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: 0 2ch; }
+    .facts p { max-width: none; }
+    .links { flex-direction: row; gap: 1.5rem; margin-top: 0.25rem; }
+    .links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .contents { display: none; }
+    .contents-small { display: block; margin-top: 1rem; border-block: 1px solid var(--line); }
+    .contents-small summary { min-height: 2.75rem; align-content: center; cursor: pointer; color: var(--active); }
+    .contents-small a { display: flex; align-items: center; min-height: 2.75rem; padding-left: 1.1rem; }
+    .description { font-size: 1.25rem; }
+  }
+  @media (max-width: 40rem) { .around a { grid-template-columns: 1fr; } }
+</style>

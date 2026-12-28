@@ -1,0 +1,18 @@
+---
+import FactTable from '@/components/FactTable.astro'
+import type { Photo } from '@/lib/photos'
+
+interface Props { photo: Photo }
+const { photo } = Astro.props
+const facts = [
+  { name: 'album', value: photo.albumName, href: `/photography/${photo.album}/` },
+  { name: 'date', value: photo.date },
+  { name: 'time', value: photo.time },
+  { name: 'camera', value: photo.camera },
+  { name: 'focal length', value: photo.focal },
+  { name: 'aperture', value: photo.aperture },
+  { name: 'shutter', value: photo.shutter },
+  { name: 'ISO', value: photo.iso?.replace('ISO', '') },
+].flatMap(({ value, ...fact }) => value ? [{ ...fact, value }] : [])
+---
+<FactTable caption="About this photo" facts={facts} />

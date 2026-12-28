@@ -1,0 +1,64 @@
+---
+import '@fontsource/0xproto/latin-400.css'
+import '@fontsource-variable/literata/opsz.css'
+import '@/styles/global.css'
+import codeFont from '@fontsource/0xproto/files/0xproto-latin-400-normal.woff2?url'
+import bookFont from '@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+import Help from '@/components/Help.astro'
+import { site } from '@/data/site'
+import { sitePhoto } from '@/lib/entries'
+import { inkFrom } from '@/lib/palette'
+import type { Photo } from '@/lib/photos'
+
+interface Props { title?: string, description?: string, type?: 'website' | 'article', published?: string, ownHeader?: boolean, photo?: Photo }
+const { title, description = site.description, type = 'website', published, ownHeader, photo = sitePhoto } = Astro.props
+const pageTitle = title ? `${title} | ${site.shortName}` : site.title
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const image = new URL('/preview.jpg', Astro.site)
+const ink = await inkFrom(photo)
+---
+<!doctype html>
+<html lang="en" style={ink}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={ink.match(/--ground: (#\w+)/)![1]} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={bookFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={codeFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    {published && <meta property="article:published_time" content={published} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+  </head>
+  <body>
+    <a class="skip data" href="#content">Skip to content</a>
+    {!ownHeader && <Header />}
+    <main id="content" tabindex="-1"><slot /></main>
+    <Footer />
+    <Help />
+    <script>import '@/scripts/keys'</script>
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

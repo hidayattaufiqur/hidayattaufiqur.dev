@@ -1,0 +1,35 @@
+---
+import type { TextEntry } from '@/lib/entries'
+
+interface Props { entry: TextEntry, opening?: boolean }
+const { entry, opening } = Astro.props
+const paragraphs = entry.paragraphs.slice(0, opening ? undefined : 1)
+---
+<article>
+  <p class="data dim">{[entry.date, entry.kind, ...entry.facts].join('  ')}</p>
+  <p class="title">{entry.title}</p>
+  <p class="description">{entry.description}</p>
+  {paragraphs.length > 0 && <div class="excerpt" data-excerpt>{paragraphs.map(text => <p>{text}</p>)}</div>}
+  {entry.kind === 'project' && <p class="data dim">{entry.tags.join(', ')}</p>}
+  {entry.links.length > 0 && (
+    <p class="links data">{entry.links.map(({ text, href }) => <a class="link" href={href} tabindex="-1">{text}</a>)}</p>
+  )}
+</article>
+
+<style>
+  article { display: flex; flex-direction: column; max-width: 36rem; max-height: 100%; }
+  article > * { flex: none; }
+  .data { white-space: pre-wrap; }
+  .title { margin-top: 1.25rem; font-size: clamp(2.25rem, 3.2vw, 3.25rem); line-height: 1.12; letter-spacing: -0.012em; color: var(--active); text-wrap: balance; }
+  .description { margin: 1.5rem 0; font-size: 1.375rem; line-height: 1.5; }
+  article > .excerpt { flex: 0 1 auto; min-height: 0; overflow: hidden; margin-bottom: 1.5rem; color: var(--dim); }
+  .excerpt[hidden], .excerpt p[hidden] { display: none; }
+  .excerpt p { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+  .excerpt p + p { margin-top: 1rem; }
+  .links { display: flex; gap: 1.5rem; margin-top: 0.75rem; }
+  @media (max-height: 48rem) {
+    .title { margin-top: 0.75rem; font-size: 2.25rem; }
+    .description { margin: 1rem 0; font-size: 1.25rem; }
+    .excerpt { margin-bottom: 1rem; }
+  }
+</style>

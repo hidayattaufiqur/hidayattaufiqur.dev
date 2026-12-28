@@ -1,0 +1,26 @@
+---
+import Caption from '@/components/Caption.astro'
+import { photoHref } from '@/lib/entries'
+import { srcset, type Photo } from '@/lib/photos'
+
+interface Props { photo: Photo, eager?: boolean }
+const { photo, eager } = Astro.props
+const ratio = photo.width / photo.height
+---
+<figure style={`--ratio: ${ratio.toFixed(4)}`}>
+  <a href={photoHref(photo)} tabindex="-1">
+    <picture>
+      <source media="(min-width: 68.75rem)" srcset={srcset(photo)} sizes={`min(42vw, calc((100vh - 8rem) * ${ratio.toFixed(3)}))`} />
+      <img src={photo.lqip} alt={photo.alt} width={photo.width} height={photo.height} decoding={eager ? undefined : 'sync'} fetchpriority={eager ? 'high' : undefined} style={`background-image: url(${photo.lqip})`} />
+    </picture>
+  </a>
+  <Caption photo={photo} />
+</figure>
+
+<style>
+  figure { --below: 8rem; }
+  a { display: block; width: min(100%, calc((100svh - var(--below)) * var(--ratio))); }
+  img { width: 100%; aspect-ratio: var(--ratio); background-size: cover; }
+  figure :global(.caption) { margin-top: 0.875rem; }
+  @media (max-width: 85rem) { figure { --below: 9.75rem; } }
+</style>

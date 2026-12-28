@@ -1,0 +1,25 @@
+---
+import { photosNewestFirst } from '@/lib/entries'
+import { counted } from '@/lib/photos'
+
+interface Props { current?: string, count: number }
+const { current, count } = Astro.props
+const albums = [...new Map(photosNewestFirst.map(p => [p.album, p.albumName]))]
+---
+<div class="bar data">
+  <nav aria-label="Albums">
+    <a href="/photography/all/" aria-current={current === 'all' ? 'page' : undefined}>all</a>
+    {albums.map(([slug, name]) => <a href={`/photography/${slug}/`} aria-current={current === slug ? 'page' : undefined}>{name}</a>)}
+  </nav>
+  <div class="line" data-exposure-line><p>{counted(count)}</p></div>
+</div>
+
+<style>
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 2rem; margin: 0 calc(-1 * var(--page-x)) 0.75rem; padding: 0 var(--page-x); background: var(--ground); color: var(--dim); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a, .line { display: flex; align-items: center; min-height: 3rem; }
+  a:hover, a[aria-current] { color: var(--active); }
+  .line { flex: none; }
+  @media (max-width: 75rem) { .line { display: none; } }
+  @media (max-width: 40rem) { .bar { position: static; } a { min-height: 2.75rem; } }
+</style>

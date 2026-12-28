@@ -1,242 +1,130 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro'
-import siteConfig from '@/site-config'
-import TypedText from '@/components/TypedText.vue'
+import Caption from '@/components/Caption.astro'
+import { site } from '@/data/site'
+import Base from '@/layouts/Base.astro'
+import { photoHref } from '@/lib/entries'
+import { photo, srcset } from '@/lib/photos'
 
-const funFacts = [
-  'X++ by day, feeding my curiosity by night',
-  'one flake to rule them all',
-  'light captured, frozen in time',
+const portrait = photo('framed-cloud')
+const records = [
+  { title: 'Experience', rows: [
+    ['9 Dots Consulting', 'Associate Technical Developer · 2025–present'],
+    ['Nusantara Food Ontology', 'Backend Developer (Freelance) · 2024–2025'],
+    ['Telkom Indonesia', 'Backend Developer Intern · 2023–2024'],
+    ['Telkom Indonesia', 'Backend Stream (DBT Program) · 2023'],
+    ['Informatics Laboratory', 'Practicum Assistant · 2022–2023'],
+    ['Proclub Telkom University', 'President (2023–2024) · Lead Software Engineer (2022–2023)'],
+  ] },
+  { title: 'Education', rows: [
+    ['Telkom University', 'S.Kom. Informatics · GPA 3.76/4.00 Cum Laude · 2020–2024'],
+  ] },
+  { title: 'Toolbox', rows: [
+    ['Languages', 'TypeScript, JavaScript, Go, Python, Java, C/C++, Bash, X++'],
+    ['Frameworks', 'Node.js, Express, Laravel, Flask, React, React Native, LangChain'],
+    ['Databases', 'PostgreSQL, MySQL, Microsoft SQL Server, MongoDB, Redis'],
+    ['Cloud &amp; DevOps', 'GCP, Hyperledger Fabric, Docker, <a class="link" href="https://github.com/hidayattaufiqur/nix-config">Nix</a>, GitHub Actions, Azure DevOps'],
+    ['Monitoring &amp; Servers', 'Prometheus, Grafana, Nginx'],
+    ['Specialized', 'D365FO, SSRS, LCS, Linux, <a class="link" href="https://github.com/hidayattaufiqur/cracked.nvchad">Neovim</a>, Postman, Notion, AI/Agents'],
+  ] },
+  { title: 'Machines', rows: [
+    ['Desktop', 'Ryzen 5 5600G · RX 6600 · 16GB RAM · 1TB · NixOS + Windows (dual boot)'],
+    ['Personal laptop', 'Acer Swift 3 · i5-1135G7 · 16GB RAM · 512GB · NixOS'],
+    ['Work laptop', 'ThinkPad E14 Gen 6 · Core Ultra 7 155U · 32GB RAM · 1TB · Windows'],
+    ['VPS', '4 vCPU · 8GB RAM · 160GB · NixOS'],
+  ] },
 ]
 ---
-
-<BaseLayout description={siteConfig.description}>
-  <article class="prose lg:prose-xl">
-    <p class="mt-4 text-lg">
-      Greetings! My name is
-      <b>Hidayat Taufiqur</b>
-    </p>
-
-    <p class="mt-4 text-md">
-      <TypedText
-        client:load
-        messages={funFacts}
-        type-speed={55}
-        delete-speed={28}
-        pause-time={1500}
-        between-pause={2000}
-        aria-label="Fun facts about me"
-      />
-    </p>
-
-    <p class="mt-6 text-lg">
-      I am a <b>software engineer</b> who started out in backend engineering and ended up a <b
-        >Microsoft D365FO developer</b
-      >.
-    </p>
-
-    <p class="mt-4 text-lg">
-      <b>Now.</b>
-      <b>Associate Technical Developer</b> at <b>9 Dots Consulting</b>. I started there never having opened an ERP, so
-      most of the job is reading the standard application until a process finally makes sense. My favourite hunt was a
-      Power BI refresh that kept timing out. Nothing in the report pointed anywhere useful. The cause was an unused
-      tax-calculation side effect sitting inside the standard exchange-rate call, costing everyone time the whole while.
-    </p>
-
-    <p class="mt-4 text-lg">
-      <b>Before that,</b> I was a backend engineer at <b>Telkom Indonesia</b>, writing internal APIs in <b>Go</b> and
-      <b>TypeScript</b> and their documentation. Moving data between systems and keeping them consistent and robust. That
-      included a database migration and a <b>Camunda</b> workflow layer that started as my apprenticeship capstone.
-    </p>
-
-    <p class="mt-4 text-lg">
-      Around that I took a freelance year building an <b>ontology generation system</b>: a Flask backend that uses
-      LangChain and OpenAI to draft competency questions, which is the slow, expert-heavy part of ontology work.
-    </p>
-
-    <p class="mt-4 text-lg">
-      <b>And college.</b>
-      <b>Telkom University</b>, Informatics. I spent three semesters as a practicum assistant teaching data structures
-      and algorithms to over <b>250 students</b>, most of whom were meeting the material for the first time. I was in
-      the Computing Lab, the Google Developer Student Club, and <b>Proclub</b>, which I joined as a member and left as
-      president. My thesis measured HTTP versions against backend application performance.
-    </p>
-
-    <p class="mt-4 text-lg">
-      The side project I keep coming back to is <b>FnO Navigator</b>, a map of the D365FO table graph, because the
-      database is thousands of tables deep and Microsoft does not ship a compass.
-    </p>
-
-    <p class="mt-4 text-lg">
-      Off the clock I have supported <b>Chelsea</b> since I was five, which I chose because my older brother already did and
-      I liked the colour. That decision has survived every football game since: Winning Eleven, PES, FIFA, now EA FC, on whatever
-      console or PC I happened to own.
-    </p>
-
-    <ul class="not-prose mt-4 space-y-2 text-lg">
-      <li>
-        <b>Music</b>: what I listen to oftentimes portrays how I feel in that moment. Or maybe what I want to feel at
-        that time. I listen to most genres, but of course some more than the others.
-      </li>
-      <li>
-        <b>Films</b>: I rewatch the ones that mean something to me more often than I chase new ones.
-      </li>
-      <li>
-        <b>Guitar</b>: I have owned one for years and still cannot play it properly.
-      </li>
-      <li>
-        <b>Games</b>: a Valorant queue when friends are online, and a Mobile Legends jungle I take far more seriously
-        than the game deserves.
-      </li>
-    </ul>
-
-    <div class="not-prose mt-10">
-      <h3 class="text-lg font-bold mb-3">Experience</h3>
-      <dl class="space-y-2 text-sm text-main">
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">9 Dots Consulting</dt>
-          <dd class="opacity-70">Associate Technical Developer · 2025–present</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Nusantara Food Ontology</dt>
-          <dd class="opacity-70">Backend Developer (Freelance) · 2024–2025</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Telkom Indonesia</dt>
-          <dd class="opacity-70">Backend Developer Intern · 2023–2024</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Telkom Indonesia</dt>
-          <dd class="opacity-70">Backend Stream (DBT Program) · 2023</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Informatics Laboratory</dt>
-          <dd class="opacity-70">Practicum Assistant · 2022–2023</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Proclub Telkom University</dt>
-          <dd class="opacity-70">President (2023–2024) · Lead Software Engineer (2022–2023)</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="not-prose mt-8">
-      <h3 class="text-lg font-bold mb-3">Education</h3>
-      <dl class="space-y-1 text-sm text-main">
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Telkom University</dt>
-          <dd class="opacity-70">S.Kom. Informatics · GPA 3.76/4.00 Cum Laude · 2020–2024</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="not-prose mt-8">
-      <h3 class="text-lg font-bold mb-3">Toolbox</h3>
-      <dl class="space-y-2 text-sm text-main">
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Languages</dt>
-          <dd>TypeScript, JavaScript, Go, Python, Java, C/C++, Bash, X++</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Frameworks</dt>
-          <dd>Node.js, Express, Laravel, Flask, React, React Native, LangChain</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Databases</dt>
-          <dd>PostgreSQL, MySQL, Microsoft SQL Server, MongoDB, Redis</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Cloud &amp; DevOps</dt>
-          <dd>
-            GCP, Hyperledger Fabric, Docker, <a
-              href="https://github.com/hidayattaufiqur/nix-config"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="prose-link">Nix</a
-            >, GitHub Actions, Azure DevOps
-          </dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Monitoring &amp; Servers</dt>
-          <dd>Prometheus, Grafana, Nginx</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="font-semibold shrink-0 w-40">Specialized</dt>
-          <dd>
-            D365FO, SSRS, LCS, Linux, <a
-              href="https://github.com/hidayattaufiqur/cracked.nvchad"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="prose-link">Neovim</a
-            >, Postman, Notion, AI/Agents
-          </dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="not-prose mt-8">
-      <h3 class="text-lg font-bold mb-3">Machines</h3>
-      <dl class="space-y-2 text-sm text-main">
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Desktop</dt>
-          <dd class="opacity-70">Ryzen 5 5600G · RX 6600 · 16GB RAM · 1TB · NixOS + Windows (dual boot)</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Personal laptop</dt>
-          <dd class="opacity-70">Acer Swift 3 · i5-1135G7 · 16GB RAM · 512GB · NixOS</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">Work laptop</dt>
-          <dd class="opacity-70">ThinkPad E14 Gen 6 · Core Ultra 7 155U · 32GB RAM · 1TB · Windows</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="shrink-0 w-48 font-semibold">VPS</dt>
-          <dd class="opacity-70">4 vCPU · 8GB RAM · 160GB · NixOS</dd>
-        </div>
-      </dl>
-    </div>
-
-    <section class="mt-10">
-      <h3 class="text-lg font-bold mb-2">Photography</h3>
-      <p class="text-lg">
-        Photography stuck, mostly for the part after the shutter, when the image is still unfinished and the choices are
-        mine. A selection lives
-        <a href="/photography" aria-label="See my photography gallery" class="prose-link">here</a>.
-      </p>
-    </section>
-
-    <p class="text-lg mt-6">
-      The full timeline is in my
-      <b><a href="/resume.pdf" target="_blank" aria-label="View my CV/resume" class="prose-link">CV/resume</a></b>.
-    </p>
-
-    <section class="mt-10">
-      <p class="text-lg">Elsewhere on the internet:</p>
-      <div class="flex gap-x-4 gap-y-2 flex-wrap mt-4">
-        {
-          siteConfig.socialLinks.map((link) => (
-            <a
-              aria-label={link.text}
-              href={link.href}
-              target="_blank"
-              class="prose-link text-blue-500 hover:text-blue-700 transition-colors duration-200 flex items-center p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
-            >
-              <i class:list={[link.icon]} class="text-xl mr-2" />
-              {link.text}
-            </a>
-          ))
-        }
+<Base title="About" photo={portrait}>
+  <div class="page">
+    <div class="story">
+      <h1>Greetings! My name is <b>Hidayat Taufiqur</b></h1>
+      <div class="facts data dim">
+        <p>X++ by day, feeding my curiosity by night</p>
+        <p>one flake to rule them all</p>
+        <p>light captured, frozen in time</p>
       </div>
-      <p class="mt-6 text-lg">
-        Email me at
-        <a
-          class="text-blue-500 hover:text-blue-700 transition-colors duration-200"
-          aria-label={siteConfig.email}
-          href={`mailto:${siteConfig.email}`}
-        >
-          {siteConfig.email}
-        </a>
-      </p>
+      <div class="text">
+        <p>I am a <b>software engineer</b> who started out in backend engineering and ended up a <b>Microsoft D365FO developer</b>. I care about <b>backend architecture</b>, <b>distributed systems</b>, and <b>DevOps practices</b> that keep services fast and observable.</p>
+        <p><b>Now.</b> <b>Associate Technical Developer</b> at <b>9 Dots Consulting</b>. I started there never having opened an ERP, so most of the job is reading the standard application until a process finally makes sense. My favourite hunt was a Power BI refresh that kept timing out. Nothing in the report pointed anywhere useful. The cause was an unused tax-calculation side effect sitting inside the standard exchange-rate call, costing everyone time the whole while.</p>
+        <p><b>Before that,</b> I spent a year at <b>Telkom Indonesia</b>, first in a six-month backend apprenticeship and then as an intern, writing internal APIs in <b>Go</b> and <b>TypeScript</b> and their documentation. Moving data between systems and keeping them consistent and robust. That included a database migration and a <b>Camunda</b> workflow layer that started as my apprenticeship capstone.</p>
+        <p>Around that I took a freelance year building an <b>ontology generation system</b>: a Flask backend that uses LangChain and OpenAI to draft competency questions, which is the slow, expert-heavy part of ontology work.</p>
+        <p><b>And college.</b> <b>Telkom University</b>, Informatics. I spent three semesters as a practicum assistant teaching data structures and algorithms to over <b>250 students</b>, most of whom were meeting the material for the first time. I was in the Computing Lab, the Google Developer Student Club, and <b>Proclub</b>, which I joined as a member and left as president. My thesis measured HTTP versions against backend application performance.</p>
+        <p>The side project I keep coming back to is <b>FnO Navigator</b>, a map of the D365FO table graph, because the database is thousands of tables deep and Microsoft does not ship a compass.</p>
+        <p>Outside work: Mobile Legends, movies, music, guitar, Valorant, and endless tinkering with my dev environment, plus a crew of AI agents I've taught to automate the stuff I'm too lazy to do.</p>
+        <p>Off the clock I have supported <b>Chelsea</b> since I was five, which I chose because my older brother already did and I liked the colour. That decision has survived every football game since: Winning Eleven, PES, FIFA, now EA FC, on whatever console or PC I happened to own.</p>
+        <ul>
+          <li><b>Music</b>: what I listen to oftentimes portrays how I feel in that moment. Or maybe what I want to feel at that time. I listen to most genres, but of course some more than the others.</li>
+          <li><b>Films</b>: I rewatch the ones that mean something to me more often than I chase new ones.</li>
+          <li><b>Guitar</b>: I have owned one for years and still cannot play it properly.</li>
+          <li><b>Games</b>: a Valorant queue when friends are online, and a Mobile Legends jungle I take far more seriously than the game deserves.</li>
+        </ul>
+        <h2>Photography</h2>
+        <p>Photography stuck, mostly for the part after the shutter, when the image is still unfinished and the choices are mine. A selection lives <a class="link" href="/photography/" aria-label="See my photography gallery here">here</a>.</p>
+      </div>
+      <figure>
+        <a href={photoHref(portrait)}><img src={portrait.srcset[0].src} srcset={srcset(portrait)} sizes="(max-width: 80rem) min(92vw, 28rem), (max-width: 100rem) 25rem, 32rem" alt={portrait.alt} width={portrait.width} height={portrait.height} loading="lazy" style={`background-image: url(${portrait.lqip})`} /></a>
+        <Caption photo={portrait} album={false} />
+      </figure>
+    </div>
+
+    {records.map(({ title, rows }) => (
+      <section class="record">
+        <h2>{title}</h2>
+        <dl class="data">
+          {rows.map(([name, detail]) => <div><dt set:html={name} /><dd set:html={detail} /></div>)}
+        </dl>
+      </section>
+    ))}
+
+    <section class="record last">
+      <h2>Elsewhere on the internet:</h2>
+      <div>
+        <ul class="elsewhere">{site.social.map(({ text, href }) => <li><a class="link" href={href} rel="me noopener">{text}</a></li>)}</ul>
+        <p>Email me at <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>The full timeline is in my <a class="link" href="/resume.pdf">CV/resume</a>.</p>
+      </div>
     </section>
-  </article>
-</BaseLayout>
+  </div>
+</Base>
+
+<style>
+  b { font-weight: inherit; color: var(--active); }
+  .story { display: grid; grid-template-columns: 13rem minmax(0, 41rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); }
+  h1 { grid-column: 2 / 4; max-width: 44rem; padding-bottom: clamp(2rem, 4vw, 3rem); font-size: var(--size-title); line-height: 1.1; letter-spacing: -0.015em; color: var(--text); }
+  .facts { grid-row: 2; grid-column: 1; padding-top: 0.3rem; }
+  .facts p + p { margin-top: 0.75rem; }
+  .text { grid-row: 2; grid-column: 2; }
+  .text > * + * { margin-top: 1.35rem; }
+  .text li + li { margin-top: 0.75rem; }
+  .text > h2 { margin-top: 3rem; font-size: 1.75rem; letter-spacing: -0.01em; }
+  figure { grid-row: 2; grid-column: 3; justify-self: end; position: sticky; top: 2rem; align-self: start; width: min(100%, 25rem, calc((100svh - 7rem) * 0.5625)); }
+  img { width: 100%; background-size: cover; }
+  figure :global(.caption) { margin-top: 0.875rem; }
+
+  .record { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); padding: 1.25rem 0 2.25rem; border-top: 1px solid var(--line); }
+  .story + .record { margin-top: 5rem; }
+  .record h2 { font-size: 1.25rem; line-height: 1.5; }
+  dl div { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 1.5rem; padding: 0.3rem 0; }
+  dt { color: var(--active); }
+  .elsewhere { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-bottom: 0.5rem; }
+  .last .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  @media (min-width: 100rem) { figure { width: min(100%, 32rem, calc((100svh - 7rem) * 0.5625)); } }
+  @media (max-width: 80rem) {
+    .story { grid-template-columns: 13rem minmax(0, 41rem); }
+    h1 { grid-column: 2; }
+    figure { grid-row: 3; grid-column: 2; justify-self: start; position: static; width: min(100%, 28rem); margin-top: 2rem; }
+  }
+  @media (max-width: 60rem) {
+    .story, .record { display: block; }
+    .text { max-width: 41rem; }
+    .facts { padding-bottom: 2rem; }
+    .facts p + p { margin-top: 0.25rem; }
+    .record h2 { padding-bottom: 0.5rem; }
+    .story + .record { margin-top: 3.5rem; }
+  }
+  @media (max-width: 40rem) {
+    dl div { display: block; padding: 0.5rem 0; }
+    dd { text-wrap: balance; }
+  }
+</style>

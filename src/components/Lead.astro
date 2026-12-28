@@ -1,0 +1,27 @@
+---
+import { photoHref } from '@/lib/entries'
+import { srcset, type Photo } from '@/lib/photos'
+
+interface Props { photo: Photo }
+const { photo } = Astro.props
+const ratio = photo.width / photo.height
+const facts = [photo.date, photo.time, photo.focal, photo.aperture, photo.shutter, photo.iso, photo.albumName].filter(Boolean)
+---
+<figure style={`--ratio: ${ratio.toFixed(4)}`}>
+  <a href={photoHref(photo)}>
+    <picture>
+      <source media="(max-width: 68.74rem)" srcset={srcset(photo)} sizes={`min(72vw, calc(50vh * ${ratio.toFixed(3)}))`} />
+      <img src={photo.lqip} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" style={`background-image: url(${photo.lqip})`} />
+    </picture>
+  </a>
+  <ul class="data dim">{facts.map(fact => <li>{fact}</li>)}</ul>
+</figure>
+
+<style>
+  figure { --tallest: max(50svh, 16rem); display: flex; align-items: flex-end; gap: 0.75rem; }
+  a { flex: 0 1 auto; width: calc(var(--tallest) * var(--ratio)); min-width: 0; }
+  img { width: 100%; aspect-ratio: var(--ratio); background-size: cover; }
+  ul { flex: none; font-size: 0.8125rem; margin-bottom: -0.3rem; }
+  @media (min-width: 48rem) { figure { --tallest: 24rem; } }
+  @media (min-width: 68.75rem) { figure { display: none; } }
+</style>

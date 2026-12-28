@@ -1,0 +1,18 @@
+---
+import { exposure, type Photo } from '@/lib/photos'
+
+interface Props { photo: Photo, album?: boolean }
+const { photo, album = true } = Astro.props
+const taken = [photo.date, photo.time].filter(Boolean).join(' ')
+---
+<div class="caption data"><p>
+  {taken && <span>{taken}</span>}
+  {exposure(photo) && <span>{exposure(photo)}</span>}
+  {album && <span>{photo.albumName}</span>}
+</p></div>
+
+<style>
+  .caption { overflow: hidden; color: var(--dim); }
+  p { display: flex; flex-wrap: wrap; margin-left: calc(-2.5ch - 1px); }
+  span::before { content: ''; display: inline-block; height: 0.8em; margin: 0 1.25ch; border-left: 1px solid var(--dim); opacity: 0.6; vertical-align: -0.05em; }
+</style>

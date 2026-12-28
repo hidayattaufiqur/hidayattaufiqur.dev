@@ -1,0 +1,13 @@
+---
+import { getEntry, render } from 'astro:content'
+import Reading from '@/layouts/Reading.astro'
+import { getProjects } from '@/lib/entries'
+
+export async function getStaticPaths() {
+  const projects = await getProjects()
+  return projects.map((entry, index) => ({ params: { id: entry.id }, props: { entry, newer: projects[index - 1], older: projects[index + 1] } }))
+}
+const { entry, newer, older } = Astro.props
+const { Content, headings } = await render((await getEntry('projects', entry.id))!)
+---
+<Reading entry={entry} headings={headings} newer={newer} older={older}><Content /></Reading>

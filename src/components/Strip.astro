@@ -1,0 +1,16 @@
+---
+import { srcset, type Photo } from '@/lib/photos'
+
+interface Props { photos: Photo[] }
+const { photos } = Astro.props
+---
+<div class="strip">
+  {photos.map(photo => (
+    <img src={photo.srcset[0].src} srcset={srcset(photo)} sizes={`(max-width: 68.75rem) ${Math.ceil(92 / photos.length)}vw, 13rem`} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`--ratio: ${(photo.width / photo.height).toFixed(4)}; background-image: url(${photo.lqip})`} />
+  ))}
+</div>
+
+<style>
+  .strip { display: flex; gap: 0.375rem; }
+  img { flex: var(--ratio) 1 0; min-width: 0; aspect-ratio: var(--ratio); background-size: cover; }
+</style>

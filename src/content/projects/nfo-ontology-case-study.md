@@ -1,6 +1,6 @@
 ---
-title: "NFO — LLM Ontology Generator"
-description: LLM-powered Flask backend using LangChain + OpenAI GPT to generate competency questions for ontology development. Improved generation time by 1.5×.
+title: "NFO: LLM Ontology Generator"
+description: LLM-powered Flask backend using LangChain + OpenAI GPT to generate competency questions for ontology development.
 tags: [Python, Flask, LangChain, OpenAI, RAG, GCP]
 category: backend
 date: 2025-09-01
@@ -34,6 +34,6 @@ Solo backend author. Responsible for LLM integration, prompt engineering, API de
 
 ### Key decisions
 
-- LangChain abstracts the LLM provider — swapping models requires minimal code changes
+- LangChain abstracts the LLM provider: swapping models requires minimal code changes
 - Interactive user inputs (domain + scope) kept prompts grounded and reduced generic outputs
 - Separated question generation from validation so each step can be improved independently

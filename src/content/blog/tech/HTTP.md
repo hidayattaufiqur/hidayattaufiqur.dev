@@ -110,7 +110,7 @@ As it is built on top of TCP/IP, by default it uses TCP's port, which is port 80
 
     So then the important question is: what is QUIC, and why does it exist?
 
-    Well, QUIC stands for Quick UDP Internet Connection**.**
+    Well, QUIC stands for Quick UDP Internet Connection.
 
     QUIC was introduced to fix the fundamental problem of HTTP, which is the transport protocol. TCP is too old, with a lot of issues for today's standards. But changing TCP directly isn't an option. The end clients (phones, PCs, laptops) could be upgraded, but all the devices in the middle (firewalls, servers, proxies) cannot, and the internet would crumble apart.. slowly.. surely..
 

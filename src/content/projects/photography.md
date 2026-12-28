@@ -1,5 +1,5 @@
 ---
-title: "Photography — Drive-backed gallery"
+title: "Photography: Drive-\u2060backed gallery"
 description: Photography gallery that sources images from Google Drive, supports LQIP, handles unsupported formats, and provides an accessible lightbox experience.
 tags: [Vue, Node.js, Google Drive API, Performance]
 category: web-development

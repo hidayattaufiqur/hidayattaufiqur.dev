@@ -1,0 +1,81 @@
+---
+import Caption from '@/components/Caption.astro'
+import Facts from '@/components/Facts.astro'
+import { justify } from '@/lib/justify'
+import { inkFrom } from '@/lib/palette'
+import { srcset, type Photo } from '@/lib/photos'
+
+interface Props { photos: Photo[], eager?: boolean, beside?: boolean }
+const { photos, eager, beside } = Astro.props
+const EAGER_COUNT = 5
+const LABEL = beside ? 160 : 0
+
+const inks = await Promise.all(photos.map(inkFrom))
+const ratios = photos.map(photo => photo.width / photo.height)
+const phone = justify(ratios, { width: 350, height: 224, gap: 6 })
+const tablet = justify(ratios, { width: 764, height: 288, gap: 8 })
+const desktop = justify(ratios, { width: 1342 - LABEL, height: 370, gap: 8 })
+const wide = justify(ratios, { width: 1600 - LABEL, height: 410, gap: 8 })
+
+const placement = (index: number) => Object.entries({ phone, tablet, desktop, wide })
+  .map(([name, places]) => `--${name}: ${places[index].share.toFixed(5)}; --${name}-gaps: ${places[index].gaps}`).join('; ')
+const sizes = (index: number) => [
+  `(max-width: 40rem) ${Math.ceil(phone[index].share * 92)}vw`,
+  `(max-width: 68.75rem) ${Math.ceil(tablet[index].share * 94)}vw`,
+  `(max-width: 100rem) ${Math.ceil(desktop[index].share * (beside ? 82 : 93))}vw`,
+  `${Math.ceil(wide[index].share * (beside ? 90 : 100))}rem`,
+].join(', ')
+---
+<ul class="sheet">
+  {photos.map((photo, index) => (
+    <li id={photo.slug} data-ink={inks[index]} style={`--ratio: ${ratios[index].toFixed(4)}; ${placement(index)}`}>
+      <a href={photo.src} data-photo={photo.slug} data-walk>
+        <img
+          src={photo.srcset[0].src}
+          srcset={srcset(photo)}
+          sizes={sizes(index)}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading={eager && index < EAGER_COUNT ? 'eager' : 'lazy'}
+          decoding="async"
+          style={`background-image: url(${photo.lqip})`}
+        />
+      </a>
+      <template data-caption><Caption photo={photo} /></template>
+      <template data-view>
+        <img
+          src={photo.src}
+          srcset={srcset(photo)}
+          sizes={`min(100vw, calc(100vh * ${ratios[index].toFixed(3)}))`}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          decoding="sync"
+          style={`--ratio: ${ratios[index].toFixed(4)}; background-image: url(${photo.lqip})`}
+        />
+        <Facts photo={photo} />
+      </template>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sheet { --gap: 0.5rem; display: flex; flex-wrap: wrap; gap: var(--gap); }
+  li {
+    --share: var(--desktop); --gaps: var(--desktop-gaps);
+    position: relative; scroll-margin: 5rem 0 2rem;
+    /* Without the last hundredth of a pixel, rounding can push the end of a full row onto the next line. */
+    width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.02px);
+  }
+  a { display: block; }
+  a:focus-visible { outline-offset: 2px; }
+  img { width: 100%; aspect-ratio: var(--ratio); background-size: cover; }
+  a:hover::after { content: ''; position: absolute; inset: auto 0 -4px; height: 2px; background: var(--signal); }
+  @media (min-width: 100.01rem) { li { --share: var(--wide); --gaps: var(--wide-gaps); } }
+  @media (max-width: 68.75rem) { li { --share: var(--tablet); --gaps: var(--tablet-gaps); } }
+  @media (max-width: 40rem) {
+    .sheet { --gap: 0.375rem; }
+    li { --share: var(--phone); --gaps: var(--phone-gaps); }
+  }
+</style>

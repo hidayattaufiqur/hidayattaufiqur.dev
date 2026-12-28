@@ -1,0 +1,37 @@
+---
+import { site } from '@/data/site'
+import { withSlash } from '@/lib/entries'
+
+const moves = [
+  [['j', 'k'], 'down, up'],
+  [['h', 'l'], 'left, right, or previous, next'],
+  [['d', 'u'], 'half a page down, up'],
+  [['gg', 'G'], 'top, bottom'],
+  [['enter'], 'open'],
+  [['backspace'], 'back'],
+  [['H', 'L'], 'back, forward'],
+  [['esc'], 'close'],
+  [['/'], 'filter the home page'],
+  [['?'], 'this list'],
+] as const
+const letters: Record<string, string> = { '/about': 'a', '/blog': 'b', '/projects': 'p', '/photography': 'f' }
+const places = [{ text: 'Home', href: '/', letter: 'h' }, ...site.nav.flatMap(({ text, href }) => letters[href] ? [{ text, href: withSlash(href), letter: letters[href] }] : [])]
+---
+<dialog class="data" aria-label="Keyboard shortcuts" data-help>
+  <div>
+    <dl>{moves.map(([keys, action]) => <div><dt>{keys.map(key => <kbd>{key}</kbd>)}</dt><dd>{action}</dd></div>)}</dl>
+    <ul>{places.map(({ text, href, letter }) => <li><a href={href} data-go={letter}><kbd>g{letter}</kbd> {text}</a></li>)}</ul>
+  </div>
+</dialog>
+
+<style>
+  dialog { margin: auto; padding: 0; border: 1px solid var(--line); background: var(--raised); color: var(--text); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  dialog > div { display: grid; grid-template-columns: auto auto; gap: 1.5rem 4rem; padding: 2rem 2.25rem; }
+  dl div { display: grid; grid-template-columns: 7.5rem auto; align-items: center; min-height: 2.25rem; }
+  dt { display: flex; gap: 1ch; }
+  kbd { font: inherit; color: var(--active); }
+  a { display: flex; gap: 2ch; align-items: center; min-height: 2.25rem; }
+  a:hover { color: var(--active); }
+  @media (max-width: 48rem) { dialog > div { grid-template-columns: 1fr; } }
+</style>

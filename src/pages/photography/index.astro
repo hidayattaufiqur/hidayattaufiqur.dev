@@ -1,0 +1,36 @@
+---
+import AlbumBar from '@/components/AlbumBar.astro'
+import PageHead from '@/components/PageHead.astro'
+import Sheet from '@/components/Sheet.astro'
+import Viewer from '@/components/Viewer.astro'
+import Base from '@/layouts/Base.astro'
+import { photosNewestFirst } from '@/lib/entries'
+
+const line = 'Light, places, and the quiet moments in between.'
+const albums = [...Map.groupBy(photosNewestFirst, p => p.album).values()]
+---
+<Base title="Photography" description={line}>
+  <div class="page">
+    <PageHead title="Photography" line={line} />
+    <AlbumBar count={photosNewestFirst.length} />
+    {albums.map((photos, index) => (
+      <section>
+        <h2 class="data"><a href={`/photography/${photos[0].album}/`}>{photos[0].albumName} <span class="dim">{photos.length}</span></a></h2>
+        <Sheet photos={photos} eager={index === 0} beside />
+      </section>
+    ))}
+  </div>
+  <Viewer />
+</Base>
+
+<style>
+  section { display: grid; grid-template-columns: 10rem minmax(0, 1fr); padding-bottom: 2.5rem; }
+  h2 { position: sticky; top: 3rem; align-self: start; }
+  h2 a { display: inline-flex; gap: 1ch; min-height: 2.75rem; }
+  h2 a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (max-width: 60rem) {
+    section { display: block; padding-bottom: 1.75rem; }
+    h2 { position: static; }
+    h2 a { align-items: center; }
+  }
+</style>

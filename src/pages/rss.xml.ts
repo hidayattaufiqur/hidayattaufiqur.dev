@@ -1,26 +1,19 @@
+import type { APIContext } from 'astro'
 import rss from '@astrojs/rss'
-import siteConfig from '@/site-config'
-import { getPosts } from '@/utils/posts'
+import { site as info } from '@/data/site'
+import { getPosts } from '@/lib/posts'
 
-interface Context {
-  site: string
-}
-
-export async function GET(context: Context) {
+export async function GET({ site }: APIContext) {
   const posts = await getPosts()
-
   return rss({
-    title: siteConfig.title,
-    description: siteConfig.description,
-    site: context.site,
-    items: posts!.map((item) => {
-      return {
-        ...item.data,
-        link: `${context.site}/posts/${item.id.replace(/\.(md|mdx)$/, '')}/`,
-        pubDate: new Date(item.data.date),
-        content: undefined,
-        author: `${siteConfig.author} <${siteConfig.email}>`,
-      }
-    }),
+    title: info.title,
+    description: info.description,
+    site: site!,
+    items: posts.map(post => ({
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: new Date(post.data.date),
+      link: `/posts/${post.id}/`,
+    })),
   })
 }

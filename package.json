@@ -1,59 +1,29 @@
 {
-  "name": "astro-theme-vitesse",
+  "name": "hidayattaufiqur.dev",
+  "private": true,
   "type": "module",
-  "version": "1.1.0",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "prepare": "simple-git-hooks",
-    "dev": "astro dev --host",
-    "build": "node scripts/gen-photo-manifest.js && astro build && node scripts/postbuild.js",
-    "preview": "astro preview",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "release": "bumpp"
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "node --test photo-sync/test/*.test.mjs",
+    "check": "node tools/check.mjs . && node tools/keys.mjs .",
+    "photos": "node photo-sync/publish.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/vue": "^7.0.1",
-    "@unocss/astro": "^66.7.5",
-    "@unocss/reset": "^66.7.5",
-    "astro": "^7.1.6",
-    "nprogress": "^0.2.0",
-    "unocss": "^66.7.5",
-    "vue": "^3.5.40"
+    "@astrojs/mdx": "^7.0.8",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/0xproto": "^5.2.2",
+    "astro": "^7.5.3",
+    "exif-reader": "^2.0.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^2.16.0",
-    "@iconify-json/logos": "^1.2.9",
-    "@iconify-json/simple-icons": "^1.2.92",
-    "@iconify/json": "^2.2.507",
-    "@types/lodash-es": "^4.17.12",
-    "@types/nprogress": "^0.2.3",
-    "@vueuse/core": "^10.9.0",
-    "bumpp": "^11.1.0",
-    "eslint": "^8.57.0",
-    "eslint-plugin-astro": "^1.2.0",
-    "eslint-plugin-format": "^0.1.1",
-    "lint-staged": "^15.2.2",
-    "lodash-es": "^4.18.1",
-    "prettier-plugin-astro": "^0.13.0",
-    "simple-git-hooks": "^2.11.1"
-  },
-  "overrides": {
-    "eslint-plugin-perfectionist": {
-      "minimatch": "^11.0.10"
-    },
-    "nanoid": "^3.3.18",
-    "svgo": {
-      "css-select": "^7.0.0",
-      "css-what": "^8.1.0"
-    }
-  },
-  "simple-git-hooks": {
-    "pre-commit": "npx lint-staged"
-  },
-  "lint-staged": {
-    "*": "npm run lint:fix"
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.55.0"
   }
 }

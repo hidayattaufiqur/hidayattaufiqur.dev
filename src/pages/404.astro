@@ -1,0 +1,31 @@
+---
+import { photo, srcset } from '@/lib/photos'
+import { photoHref } from '@/lib/entries'
+import { site } from '@/data/site'
+import Caption from '@/components/Caption.astro'
+import Base from '@/layouts/Base.astro'
+
+const redLight = photo('red-light-tower')
+---
+<Base title="Page not found" photo={redLight}>
+  <div class="page missing">
+    <div>
+      <h1>Page not found</h1>
+      <p><a class="link" href="/">Home</a></p>
+      <ul>{site.nav.map(({ text, href }) => <li><a class="link" href={href.includes('.') ? href : `${href}/`}>{text}</a></li>)}</ul>
+    </div>
+    <figure>
+      <a href={photoHref(redLight)}><img src={redLight.srcset[0].src} srcset={srcset(redLight)} sizes="(max-width: 48rem) 92vw, 34rem" alt={redLight.alt} width={redLight.width} height={redLight.height} style={`background-image: url(${redLight.lqip})`} /></a>
+      <Caption photo={redLight} />
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .missing { display: grid; grid-template-columns: 1fr minmax(0, min(34rem, (100svh - 13rem) * 0.75)); gap: 3rem; }
+  h1 { font-size: var(--size-title); letter-spacing: -0.015em; margin-bottom: 1.5rem; }
+  .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  img { width: 100%; background-size: cover; }
+  figure :global(.caption) { margin-top: 0.875rem; }
+  @media (max-width: 48rem) { .missing { grid-template-columns: 1fr; } }
+</style>

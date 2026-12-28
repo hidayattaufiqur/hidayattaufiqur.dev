@@ -1,0 +1,35 @@
+---
+import PreviewPhoto from '@/components/PreviewPhoto.astro'
+import PreviewText from '@/components/PreviewText.astro'
+import { photoHref, searchText, type Entry } from '@/lib/entries'
+import { inkFrom } from '@/lib/palette'
+import { exposure } from '@/lib/photos'
+
+interface Props { entry: Entry, first?: boolean, described?: boolean }
+const { entry, first, described } = Astro.props
+const day = entry.date?.slice(5)
+---
+<li class:list={['row', { 'is-active': first }]} data-kind={entry.kind} data-search={searchText(entry)} data-first={first || undefined}>
+  {day ? <time class="date data" datetime={entry.date!.replaceAll('.', '-')}><span class="visually-hidden">{entry.date!.slice(0, 5)}</span>{day}</time> : <span class="date" />}
+  {entry.kind === 'photo'
+    ? (
+      <a class="subject data" href={photoHref(entry.photos[0])} data-main>
+        <span class="album">{entry.albums}</span>
+        {entry.photos.some(exposure) && <span class="exposure" data-exposure>{exposure(entry.photos[0])}</span>}
+      </a>
+      <span class="thumbs">
+        {entry.photos.map(async (photo, index) => (
+          <a class="thumb" href={photoHref(photo)} aria-label={photo.alt} data-exposure-line={exposure(photo)} data-ink={await inkFrom(photo)} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}`} tabindex={index === 0 ? -1 : undefined}>
+            <img src={`/thumbs/${photo.slug}.webp`} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`background: ${photo.average}`} />
+            <template><PreviewPhoto photo={photo} /></template>
+          </a>
+        ))}
+      </span>
+    )
+    : (<>
+      <a class="subject title" href={entry.href} data-main>{entry.title}</a>
+      {described && <p class="about">{entry.description}</p>}
+      <template><PreviewText entry={entry} opening={described} /></template>
+    </>)}
+  <span class="kind data">{described && entry.kind !== 'photo' ? entry.facts[0] : entry.kind}</span>
+</li>

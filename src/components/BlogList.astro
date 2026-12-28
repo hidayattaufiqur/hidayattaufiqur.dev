@@ -1,0 +1,29 @@
+---
+import Ledger from '@/components/Ledger.astro'
+import PageHead from '@/components/PageHead.astro'
+import Base from '@/layouts/Base.astro'
+import { getWriting } from '@/lib/entries'
+
+interface Props { title: string, category?: string }
+const { title, category } = Astro.props
+const posts = await getWriting(category)
+const categories = [
+  { text: 'all', href: '/blog/', id: undefined },
+  { text: 'general', href: '/blog/general/', id: 'general' },
+  { text: 'tech', href: '/blog/tech/', id: 'tech' },
+]
+---
+<Base title={title} description={posts.map(post => post.title).join('. ')} ownHeader>
+  <Ledger entries={posts} first={posts[0]} described keys={[[['j', 'k'], 'move'], [['enter'], 'open'], [['?'], 'all keys']]}>
+    <div class="blog-head"><PageHead title={title} /></div>
+    <div class="filters data">
+      <nav aria-label="Blog categories">
+        {categories.map(({ text, href, id }) => <a href={href} aria-current={id === category ? 'page' : undefined}>{text}</a>)}
+      </nav>
+    </div>
+  </Ledger>
+</Base>
+
+<style>
+  .blog-head { padding-top: clamp(2rem, 5vw, 4.5rem); }
+</style>

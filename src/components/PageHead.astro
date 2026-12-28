@@ -1,0 +1,14 @@
+---
+interface Props { title: string, line?: string }
+const { title, line } = Astro.props
+---
+<div class="head">
+  <h1>{title}</h1>
+  {line && <p>{line}</p>}
+</div>
+
+<style>
+  .head { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  h1 { font-size: var(--size-title); line-height: 1.1; letter-spacing: -0.015em; }
+  p { margin-top: 0.75rem; font-size: 1.25rem; line-height: 1.5; }
+</style>

@@ -1,0 +1,16 @@
+---
+import { getEntry, render } from 'astro:content'
+import Poem from '@/layouts/Poem.astro'
+import Reading from '@/layouts/Reading.astro'
+import { getWriting } from '@/lib/entries'
+
+export async function getStaticPaths() {
+  const posts = await getWriting()
+  return posts.map((entry, index) => ({ params: { id: entry.id }, props: { entry, newer: posts[index - 1], older: posts[index + 1] } }))
+}
+const { entry, newer, older } = Astro.props
+const { Content, headings } = await render((await getEntry('blog', entry.id))!)
+---
+{entry.tags.includes('poem')
+  ? <Poem entry={entry}><Content /></Poem>
+  : <Reading entry={entry} headings={headings} newer={newer} older={older}><Content /></Reading>}

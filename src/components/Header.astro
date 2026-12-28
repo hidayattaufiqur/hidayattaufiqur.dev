@@ -1,0 +1,48 @@
+---
+import { site } from '@/data/site'
+import { withSlash } from '@/lib/entries'
+
+const { pathname } = Astro.url
+const isCurrent = (href: string) => pathname.startsWith(href) || (href === '/blog' && pathname.startsWith('/posts/'))
+---
+<header class="data">
+  <a class="home" href="/" aria-current={pathname === '/' ? 'page' : undefined} aria-label={`${site.nick}, home`}>
+    <svg viewBox="49 -761 1738 986" aria-hidden="true">
+      <g transform="scale(1 -1)">
+        <path d="M318 -17Q249 -17 190.0 19.5Q131 56 95.5 121.5Q60 187 60 273Q60 365 92.0 428.5Q124 492 177.0 525.0Q230 558 292 558Q327 558 356.5 546.5Q386 535 409 515V750H504V131Q504 76 568 73V-8Q491 -10 452 18Q424 3 390.0 -7.0Q356 -17 318 -17ZM318 70Q370 70 409 86V428Q393 447 366.5 458.5Q340 470 312 470Q231 470 193.0 417.5Q155 365 155 273Q155 212 176.5 166.0Q198 120 235.0 95.0Q272 70 318 70Z" />
+        <path transform="translate(620)" d="M70 506Q70 569 97.0 618.5Q124 668 176.0 697.0Q228 726 302 726Q372 726 424.5 694.5Q477 663 507.0 604.5Q537 546 537 463Q537 321 467.0 204.5Q397 88 269 -15L204 54Q259 94 310.0 147.5Q361 201 396.5 257.5Q432 314 441 362Q392 283 282 283Q222 283 174.0 313.0Q126 343 98.0 393.5Q70 444 70 506ZM299 371Q358 371 395.5 409.0Q433 447 433 505Q433 562 395.5 600.0Q358 638 299 638Q241 638 203.5 601.0Q166 564 166 505Q166 445 203.5 408.0Q241 371 299 371Z" />
+        <path transform="translate(1240)" d="M83 70 144 137Q184 110 229.5 91.5Q275 73 319 73Q378 73 408.0 92.0Q438 111 438 141Q438 170 414.0 190.0Q390 210 352.0 225.5Q314 241 271.5 256.0Q229 271 191.0 290.5Q153 310 129.0 338.5Q105 367 105 409Q105 447 125.0 476.0Q145 505 177.0 525.0Q209 545 246.5 555.0Q284 565 320 565Q382 565 428.5 544.5Q475 524 520 486L460 422Q426 448 393.5 462.5Q361 477 320 477Q276 477 240.5 458.5Q205 440 203 411Q202 389 225.5 372.5Q249 356 287.0 340.5Q325 325 368.0 308.0Q411 291 449.0 269.0Q487 247 511.5 216.0Q536 185 536 142Q536 71 479.5 28.0Q423 -15 319 -15Q252 -15 189.0 9.5Q126 34 83 70Z" />
+        <path class="line" d="M107 -167H1729" />
+      </g>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    {site.nav.map(({ text, href }) => (
+      <a href={withSlash(href)} class:list={{ resume: href.endsWith('.pdf') }} aria-current={isCurrent(href) ? 'page' : undefined}>{text}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header { display: flex; align-items: center; gap: 2.5rem; min-height: var(--header); padding: 0 var(--page-x); }
+  nav { display: flex; gap: 1.75rem; }
+  a { position: relative; display: flex; align-items: center; min-height: 2.75rem; color: var(--dim); }
+  a:hover, a[aria-current] { color: var(--active); }
+  .home { color: var(--active); }
+  .home svg { height: 1.5rem; margin-bottom: 0.25rem; }
+  .home path { fill: currentColor; stroke: currentColor; stroke-width: 22; }
+  .home .line { stroke: var(--signal); stroke-width: 115; stroke-linecap: round; }
+  nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 0.45rem; height: 1px; background: var(--signal); }
+
+  @media (max-width: 40rem) {
+    header { gap: clamp(0.75rem, 5vw, 1.5rem); }
+    nav { flex: 1; justify-content: space-between; gap: 0.5rem; }
+    .home { min-width: 2.75rem; }
+    nav a::before { content: ''; position: absolute; inset: 0 -0.4rem; }
+    .resume { display: none; }
+  }
+  @media (max-width: 22.9rem) {
+    header { flex-wrap: wrap; gap: 0; padding-top: 0.5rem; }
+    nav { flex-basis: 100%; }
+  }
+</style>

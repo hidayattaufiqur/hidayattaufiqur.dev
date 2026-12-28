@@ -1,27 +1,70 @@
 ---
-import { projectData } from './data'
-import BaseLayout from '@/layouts/BaseLayout.astro'
-import ListProjects from '@/components/ListProjects.vue'
----
+import Entry from '@/components/Entry.astro'
+import FactTable from '@/components/FactTable.astro'
+import PageHead from '@/components/PageHead.astro'
+import Strip from '@/components/Strip.astro'
+import { projectData } from '@/data/projects'
+import Base from '@/layouts/Base.astro'
+import { getProjects, withSlash } from '@/lib/entries'
+import { photo } from '@/lib/photos'
 
-<BaseLayout title="Projects" description="Projects I've worked on, with case studies on the ones I'm proudest of">
-  <h1 class="mb-10 text-title">Projects</h1>
-  <div mb-16 sm:mb-24>
-    {
-      projectData.length > 0 && (
-        <div>
-          {projectData.map((i) => (
-            <div mb-10>
-              <h2 class="select-none relative h20 pointer-events-none">
-                <span class="text-3.2em color-transparent font-bold text-stroke-1.5 text-stroke-[#aaa] op35 dark:op20 absolute top-0">
-                  {i.title}
-                </span>
-              </h2>
-              <ListProjects list={i.projects} />
-            </div>
+const COMPACT = 'College Coursework'
+const GALLERY = 'photography'
+
+const caseStudies = await getProjects()
+const groupOf = (href: string) => projectData.find(group => group.projects.some(p => withSlash(p.href) === href))?.title ?? 'Web Development'
+const others = projectData
+  .map(({ title, projects }) => ({ title, projects: projects.filter(p => !caseStudies.some(study => study.href === withSlash(p.href))) }))
+  .filter(group => group.projects.length)
+const galleryPhotos = ['arch-reflection', 'kopi-lima-detik', 'bsd-grand-boulevard'].map(photo)
+const hasPage = (href: string) => href !== '/'
+const host = (href: string) => new URL(href).host
+---
+<Base title="Projects" description={caseStudies.map(study => study.title).join('. ')}>
+  <div class="page">
+    <PageHead title="Projects" />
+    {caseStudies.map(study => (
+      <Entry entry={study} group={groupOf(study.href)}>
+        {study.id === GALLERY ? <Strip photos={galleryPhotos} /> : <FactTable caption={`${study.title}, stack`} facts={study.stack} />}
+      </Entry>
+    ))}
+    {others.map(({ title, projects }) => (
+      <section class:list={{ compact: title === COMPACT }}>
+        <h2 class="data dim">{title}</h2>
+        <ul>
+          {projects.map(({ text, description, href }) => (
+            <li>
+              <h3>{hasPage(href) ? <a href={href} data-walk>{text}</a> : text}</h3>
+              <p>{description}</p>
+              {hasPage(href) && title !== COMPACT && <p class="host data dim">{host(href)}</p>}
+            </li>
           ))}
-        </div>
-      )
-    }
+        </ul>
+      </section>
+    ))}
   </div>
-</BaseLayout>
+</Base>
+
+<script>
+  import '@/scripts/walk'
+</script>
+
+<style>
+  section { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); }
+  h2 { padding-top: 0.3rem; line-height: 1.5; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
+  li { position: relative; }
+  h3 { font-size: 1.375rem; line-height: 1.35; color: var(--text); }
+  h3 a { color: var(--active); }
+  h3 a::before { content: ''; position: absolute; inset: 0; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--signal); }
+  li p { max-width: 36rem; margin-top: 0.35rem; font-size: 1.0625rem; line-height: 1.55; color: var(--dim); }
+  li .host { font-size: var(--size-data); }
+  .compact h3 { font-size: 1.0625rem; }
+  .compact li p { font-size: 0.9375rem; line-height: 1.5; }
+  @media (max-width: 68.75rem) {
+    section { display: block; }
+    h2 { padding-bottom: 1rem; }
+  }
+  @media (max-width: 40rem) { ul { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
+</style>

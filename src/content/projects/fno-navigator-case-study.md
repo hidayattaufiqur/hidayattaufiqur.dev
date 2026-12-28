@@ -1,5 +1,5 @@
 ---
-title: "FnO Navigator — D365FO Process Navigator"
+title: "FnO Navigator: D365FO Process Navigator"
 description: A static SvelteKit app for navigating Dynamics 365 Finance & Operations (D365FO) business processes, tracing table relationships, and exploring technical customisations.
 tags: [D365FO, Svelte, SvelteKit, TypeScript, Side Project]
 category: web-development
@@ -27,9 +27,9 @@ Solo author. Problem definition, data modelling, UI design, and implementation.
 
 The app has three sections:
 
-- **Process Flows** — grouped by D365FO module (AP, AR, Inventory, etc.). Each flow maps the stages of a business process and links to the tables touched at each step.
-- **Table Reference** — searchable list of key D365FO tables with descriptions, fields, and relationships.
-- **Table Path Finder** — given two tables, find how they relate to each other through the data model. The table relationship dataset and the concept for this feature came from [Alex D. Meyer's work](https://alexdmeyer.com/): he published a table relation dataset in one of his GitHub repositories, and it proved invaluable here.
+- **Process Flows**: grouped by D365FO module (AP, AR, Inventory, etc.). Each flow maps the stages of a business process and links to the tables touched at each step.
+- **Table Reference**: searchable list of key D365FO tables with descriptions, fields, and relationships.
+- **Table Path Finder**: given two tables, find how they relate to each other through the data model. The table relationship dataset and the concept for this feature came from [Alex D. Meyer's work](https://alexdmeyer.com/): he published a table relation dataset in one of his GitHub repositories, and it proved invaluable here.
 
 ### Stack
 
@@ -41,10 +41,10 @@ The app has three sections:
 
 ### Key decisions
 
-- Static site — no backend to maintain, instant loads, deployable anywhere
+- Static site: no backend to maintain, instant loads, deployable anywhere
 - SvelteKit chosen for minimal boilerplate and fast interactivity without a heavy runtime
-- Data as code (TypeScript) — type-safe, easy to extend, no database needed
-- The FK graph covers 39,380 associations across 5,633 tables — the full Microsoft Dynamics schema graph
+- Data as code (TypeScript): type-safe, easy to extend, no database needed
+- The FK graph covers about 39,000 associations across about 5,600 tables, the full Microsoft Dynamics schema graph
 
 ### Status
 

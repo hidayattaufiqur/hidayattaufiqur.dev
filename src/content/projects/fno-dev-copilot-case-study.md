@@ -1,11 +1,13 @@
 ---
-title: "FnO Dev Copilot — D365FO MCP Server"
+title: "FnO Dev Copilot: D365FO MCP Server"
 description: "MCP server giving AI coding agents factually validated D365FO metadata: 37,612 verified table relations across 5,633 tables, graph path tracing, and a zero-fabrication guarantee."
 tags: [D365FO, MCP, Python, AI Tooling, Side Project]
 category: backend
 order: 1
 date: 2026-08-14
 ---
+
+_December 2026: I've since replaced this with [Ariadne](/projects/ariadne/). This page stays as it was, because Ariadne started here._
 
 ### Problem
 
@@ -25,10 +27,10 @@ The provenance check found zero AI-crawl relations in the dataset. Every entry t
 
 **The MCP server.** Python with the official MCP SDK, stdio transport, four tools:
 
-- `find_table` — search tables by name or field
-- `trace_relation_path` — shortest relation path between two tables through the verified graph
-- `explain_element` — everything known about a table: fields, relations, notes
-- `stats` — dataset coverage and verdict counts
+- `find_table`: search tables by name or field
+- `trace_relation_path`: shortest relation path between two tables through the verified graph
+- `explain_element`: everything known about a table: fields, relations, notes
+- `stats`: dataset coverage and verdict counts
 
 Real output from the running server:
 

@@ -1,0 +1,31 @@
+{
+  "driveKeyFile": "/home/smolpanda/.config/photo-reader/key.json",
+  "driveFolderId": "<id of the Photography folder>",
+  "ai": {
+    "url": "http://127.0.0.1:20128/v1/chat/completions",
+    "model": "cmc/deepseek/deepseek-v4.1-flash",
+    "keyFile": "/var/lib/hermes/.hermes/.env",
+    "keyName": "NINE_ROUTER_API_KEY"
+  },
+  "albumHints": {
+    "typography": "a quote or line of text was set over the photo afterwards",
+    "moon": "the moon is the main subject",
+    "sky": "sky, clouds, sunset or dusk light is the main subject, also above a road or a street sign",
+    "places": "inside or in front of a cafe, shop or food counter, or a sign or detail that belongs to it",
+    "architectural": "a building, tower, bridge or railway structure is the main subject",
+    "etc": "everything else, such as collages, advertising signs and traffic light trails"
+  },
+  "notForAi": [
+    "trip"
+  ],
+  "notesFile": "notes.json",
+  "dataDir": "data",
+  "publish": {
+    "url": "https://hidayattaufiqur.dev",
+    "folder": "/var/lib/nginx/hidayattaufiqur.dev"
+  },
+  "message": {
+    "to": "discord:<channel or user>",
+    "subject": "Photos on hidayattaufiqur.dev"
+  }
+}

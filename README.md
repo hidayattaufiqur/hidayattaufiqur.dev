@@ -1,32 +1,21 @@
 # hidayattaufiqur.dev
 
-Personal portfolio and blog. Built with Astro, Vue 3, and UnoCSS.
+Static Astro site. The photos come from a private Google Drive folder through `photo-sync/`.
 
-🔗 https://hidayattaufiqur.dev
-
-## Stack
-
-- [Astro 6](https://astro.build) (static)
-- [Vue 3](https://vuejs.org) + TypeScript
-- [UnoCSS](https://unocss.dev)
-- MDX for blog posts and case studies
-- Nix flake dev environment
-
-## Dev
-
-```bash
-npm install
-npm run dev      # localhost:1977
-npm run build
-npm run preview
+```mermaid
+flowchart LR
+  D["Drive folder"] --> S["sync<br/>web copies, camera details, AI text"]
+  S --> B["build and verify<br/>in this folder"]
+  B -->|only if everything is fine| L["live folder"]
+  L --> M["Discord message"]
+  S -.->|a problem| M
+  B -.->|a problem, live site unchanged| M
 ```
 
-Node.js >= 22.12 required.
+- `npm run photos`: one full run. Copy `photo-sync/config.example.json` to `photo-sync/config.json` first.
+- `npm run photos -- --rebuild`: also publishes changes to pages, when no photo changed.
+- `npm run photos -- --config config.trial.json`: the same with other folders, for a trial.
+- `npm test`: tests of the photo pipeline. `npm run check`: tests of the built site, needs Edge.
 
-## Credits
-
-Based on [astro-theme-vitesse](https://github.com/kevinwong865/astro-theme-vitesse) by [Kevin Wong](https://github.com/kevinwong865).
-
-## License
-
-[MIT](./LICENSE)
+`notes.json` holds texts written by hand, keyed by Drive file id. They win over the AI texts.
+A photo with readable coordinates stays offline until it has a note there.

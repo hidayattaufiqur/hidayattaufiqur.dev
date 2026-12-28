@@ -1,0 +1,22 @@
+---
+import type { TextEntry } from '@/lib/entries'
+import Base from '@/layouts/Base.astro'
+
+interface Props { entry: TextEntry }
+const { entry } = Astro.props
+---
+<Base title={entry.title} description={entry.description} type="article" published={entry.date.replaceAll('.', '-')}>
+  <article class="poem">
+    <h1>{entry.title}</h1>
+    <p class="dim">{entry.description}</p>
+    <div class="lines"><slot /></div>
+    <time class="data dim" datetime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
+  </article>
+</Base>
+
+<style>
+  .poem { width: fit-content; margin: 0 auto; padding: clamp(3rem, 16vh, 10rem) var(--page-x); font-size: clamp(1rem, 4.6vw, 1.5rem); line-height: 1.7; }
+  h1 { font-size: inherit; line-height: inherit; }
+  .lines { margin: clamp(3rem, 9vh, 5rem) 0; }
+  .lines :global(p + p) { margin-top: 1.7em; }
+</style>

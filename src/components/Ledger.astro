@@ -1,0 +1,36 @@
+---
+import Header from '@/components/Header.astro'
+import PreviewPhoto from '@/components/PreviewPhoto.astro'
+import PreviewText from '@/components/PreviewText.astro'
+import Row from '@/components/Row.astro'
+import { byYear, type Entry } from '@/lib/entries'
+import '@/styles/ledger.css'
+
+interface Props { entries: Entry[], first: Entry, keys: [string[], string][], described?: boolean }
+const { entries, first, keys, described } = Astro.props
+---
+<div class="ledger">
+  <div class="log">
+    <div class="masthead"><Header /></div>
+    <slot />
+    <div class="years">
+      {byYear(entries).map(([year, rows]) => (
+        <section class="year">
+          <h2 class="data">{year}</h2>
+          <ol>{rows.map(entry => <Row entry={entry} first={entry === first} described={described} />)}</ol>
+        </section>
+      ))}
+      <p class="nothing data dim" data-nothing hidden>Nothing matches.</p>
+    </div>
+  </div>
+  <aside class="preview" aria-label="Preview">
+    <div class="shown" data-preview>
+      {first.kind === 'photo' ? <PreviewPhoto photo={first.photos[0]} eager /> : <PreviewText entry={first} opening={described} />}
+    </div>
+    <p class="keys data">{keys.map(([names, action]) => <span>{names.map(name => <kbd>{name}</kbd>)} {action}</span>)}</p>
+  </aside>
+</div>
+
+<script>
+  import '@/scripts/ledger'
+</script>

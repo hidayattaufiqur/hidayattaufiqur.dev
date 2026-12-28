@@ -1,0 +1,21 @@
+---
+interface Props { caption: string, facts: { name: string, value: string, href?: string }[] }
+const { caption, facts } = Astro.props
+const camelHumps = (value: string) => value.split(/(?<=[a-z])(?=[A-Z])/)
+---
+<table class="data">
+  <caption class="visually-hidden">{caption}</caption>
+  <tbody>
+    {facts.map(({ name, value, href }) => (
+      <tr><th scope="row">{name}</th><td>{href ? <a class="link" href={href}>{value}</a> : camelHumps(value).map((hump, index) => <>{index > 0 && <wbr />}{hump}</>)}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-bottom: 1px solid var(--line); }
+  th, td { padding: var(--fact-gap, 0.55rem) 0; text-align: left; font-weight: 400; vertical-align: top; }
+  th { width: var(--fact-name, 9.5rem); padding-right: 1.5rem; color: var(--dim); }
+  td { color: var(--active); overflow-wrap: anywhere; }
+</style>
